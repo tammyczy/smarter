@@ -332,6 +332,15 @@ jobs:
       # ----- UNCOMMENT TO HERE -----
 
       #------------------------------------------------------------------------
+      # Test branch only. Leave a later comment from the same bot on the first run.
+      - name: Post a separate test comment
+        if: ${{ failure() && steps.lint.outcome == 'failure' && github.event.action == 'opened' && github.run_attempt == '1' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body "Separate check for this test. Commitlint should leave this comment intact."
+
       # TODO 5 (optional): notify someone by name.
       #
       # An @-mention at the start of the comment makes GitHub send that person
